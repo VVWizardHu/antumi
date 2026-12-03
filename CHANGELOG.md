@@ -8,6 +8,7 @@
 
 - 模型服务商支持 Gemini API 地址（含鉴权头、直连与自定义请求头），Antigravity 会话可直接使用兼容中转站（需本机安装 agy）（感谢 @qinsx2002 贡献）。
 - 「智能体」可从本地 .md 文件或粘贴的 Markdown 导入创建，也能把智能体导出为 .md（感谢 @urzeye 贡献）。
+- 服务商预设新增 Anthropic API：填 Claude Console 的 API Key，Claude Code、OpenCode、Pi 和 ZCode 即可直接用 Claude 官方模型。
 
 ### 改进
 

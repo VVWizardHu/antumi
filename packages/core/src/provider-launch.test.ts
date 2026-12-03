@@ -115,6 +115,18 @@ describe('starting an agent on a model provider', () => {
     expect(start('claude', launchOn('claude', 'kimi-code')).env).toMatchObject({ ANTHROPIC_BASE_URL: 'https://api.kimi.com/coding', ANTHROPIC_API_KEY: KEY, ANTHROPIC_AUTH_TOKEN: '', ENABLE_TOOL_SEARCH: 'false' })
   })
 
+  it('starts Claude Code on Anthropic\'s own API, the Console key as x-api-key and every model at 1M', () => {
+    const preset = MODEL_PROVIDER_PRESETS['anthropic-api']
+    const endpoint = providerEndpoint({ ...preset, agents: ['claude'] }, 'claude')
+    if (!endpoint) throw new Error('the Anthropic API serves no Claude Code')
+    const env = start('claude', { providerId: 'anthropic-1', endpoint, models: [...preset.models], defaultModel: preset.defaultModel, smallModel: preset.smallModel, headers: {}, apiKey: KEY }).env
+    expect(env).toMatchObject({
+      ANTHROPIC_BASE_URL: 'https://api.anthropic.com', ANTHROPIC_API_KEY: KEY, ANTHROPIC_AUTH_TOKEN: '',
+      ANTHROPIC_DEFAULT_OPUS_MODEL: 'claude-opus-5-5[1m]', ANTHROPIC_DEFAULT_HAIKU_MODEL: 'claude-haiku-5-5[1m]'
+    })
+    expect(env).not.toHaveProperty('CLAUDE_CODE_MAX_CONTEXT_TOKENS')
+  })
+
   it('gives Codex a model provider of its own that reads the key from its environment', () => {
     const command = start('codex', launchOn('codex', 'volcengine-agent-plan'), 'glm-5.3-air')
     expect(command.args).toEqual(expect.arrayContaining([

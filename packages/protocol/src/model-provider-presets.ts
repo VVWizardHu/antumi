@@ -70,6 +70,15 @@ const DEEPSEEK_NOTES = [
   { zh: 'deepseek-v4-pro 不处理图片；联网搜索另按搜索接口计费。', en: 'deepseek-v4-pro takes no images; web search is billed separately as search requests.' }
 ]
 
+// Anthropic's own API, billed per token to a Claude Console account. Console keys go as x-api-key;
+// every model takes 1M tokens of context and reads images.
+const ANTHROPIC_MODELS: readonly ProviderModel[] = ['claude-opus-5-5', 'claude-fable-5-2', 'claude-sonnet-5-5', 'claude-haiku-5-5']
+  .map((id) => model(id, 1_000_000, { maxOutput: 128_000, images: true }))
+const ANTHROPIC_NOTES = [
+  { zh: '按量计费：用 Claude Console 的 API Key，从 Console 账户余额扣费；Claude Pro、Max 订阅不能用在这里。', en: 'Pay as you go: a Claude Console API key, billed to the Console account; a Claude Pro or Max subscription doesn\'t apply here.' },
+  { zh: '默认用 Opus 5.5；Fable 5.2 能力最强，价格约为它的两倍。', en: 'Opus 5.5 is the default; Fable 5.2 is the most capable, at about twice the price.' }
+]
+
 export const MODEL_PROVIDER_PRESETS: Record<ModelProviderPresetId, ModelProviderPresetEntry> = {
   'volcengine-agent-plan': {
     name: '火山方舟 Agent Plan',
@@ -215,5 +224,21 @@ export const MODEL_PROVIDER_PRESETS: Record<ModelProviderPresetId, ModelProvider
     checked: '2026-11-03',
     verified: null,
     notes: DEEPSEEK_NOTES
+  },
+  'anthropic-api': {
+    name: 'Anthropic API',
+    translations: { en: { name: 'Anthropic API' } },
+    anthropic: { baseUrl: 'https://api.anthropic.com', auth: 'api_key', env: {} },
+    openai: null,
+    models: ANTHROPIC_MODELS,
+    defaultModel: 'claude-opus-5-5',
+    smallModel: 'claude-haiku-5-5',
+    agents: ['claude', 'opencode', 'pi', 'zcode'],
+    keyUrl: 'https://platform.claude.com/settings/keys',
+    consoleUrl: 'https://platform.claude.com/usage',
+    docsUrl: 'https://code.claude.com/docs/en/authentication',
+    checked: '2026-12-03',
+    verified: null,
+    notes: ANTHROPIC_NOTES
   }
 }
