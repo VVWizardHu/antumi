@@ -1,7 +1,8 @@
 import { z } from 'zod'
 import { SourceId } from './source'
 
-export const PROJECT_GITHUB_REPOSITORY = 'flyhero/antumi'
+// This fork's own repository: updates, the star button and project links all point here, never upstream.
+export const PROJECT_GITHUB_REPOSITORY = 'VVWizardHu/antumi'
 export const PROJECT_GITHUB_URL = `https://github.com/${PROJECT_GITHUB_REPOSITORY}`
 
 export const ProjectStarIdentity = z.object({

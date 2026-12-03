@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { PROJECT_GITHUB_URL } from '@antumi/protocol'
 import { communityThemeCatalog, communityThemeUpdate, CommunityThemeManifest, installCommunityTheme } from './community-theme-catalog'
 
 const root = '/community/markdown-themes/'
@@ -15,7 +16,7 @@ const otherId = '6dde10ce-045e-42d5-b2d7-3510edf38fc1'
 describe('PR-managed community theme catalog', () => {
   it('supports an empty catalog and loads data packages without renderer registration', () => {
     expect(communityThemeCatalog({}, {})).toEqual([])
-    expect(theme()).toMatchObject({ id: 'aurora', lightPreview: '/assets/light.png', darkPreview: '/assets/dark.png', manifest: { themeVersion: '1.0.0', source: 'https://github.com/flyhero/antumi/tree/main/community/markdown-themes/aurora' } })
+    expect(theme()).toMatchObject({ id: 'aurora', lightPreview: '/assets/light.png', darkPreview: '/assets/dark.png', manifest: { themeVersion: '1.0.0', source: `${PROJECT_GITHUB_URL}/tree/main/community/markdown-themes/aurora` } })
   })
 
   it.each([

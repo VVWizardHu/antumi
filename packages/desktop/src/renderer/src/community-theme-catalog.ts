@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { PROJECT_GITHUB_URL } from '@antumi/protocol'
 import { MarkdownCommunityId, MarkdownThemeManifest, MarkdownThemePack, MarkdownThemeVersion } from './markdown-theme-packs'
 
 export const CommunityThemeManifest = MarkdownThemeManifest.omit({ fontSize: true, lineHeight: true, paragraphSpacing: true }).extend({
@@ -25,7 +26,7 @@ export function communityThemeCatalog(manifests: Record<string, unknown>, images
     if (!lightPreview || !darkPreview) throw new Error(`${id}: missing preview-light.png / preview-dark.png`)
     return {
       id,
-      manifest: { ...parsed.data, source: parsed.data.source ?? `https://github.com/flyhero/antumi/tree/main/community/markdown-themes/${id}` },
+      manifest: { ...parsed.data, source: parsed.data.source ?? `${PROJECT_GITHUB_URL}/tree/main/community/markdown-themes/${id}` },
       lightPreview,
       darkPreview
     }

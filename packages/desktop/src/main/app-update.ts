@@ -3,6 +3,7 @@ import { createReadStream, createWriteStream } from 'node:fs'
 import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { z } from 'zod'
+import { PROJECT_GITHUB_REPOSITORY } from '@antumi/protocol'
 import { compareVersions, isVersion, type UpdateState } from '../shared/app-update'
 
 // Releases as GitHub's REST API lists them; only what picking one needs.
@@ -18,7 +19,7 @@ const Release = z.object({
 export type Release = z.infer<typeof Release>
 export type ReleaseAsset = z.infer<typeof Asset>
 
-export const RELEASES_REPO = 'flyhero/antumi'
+export const RELEASES_REPO = PROJECT_GITHUB_REPOSITORY
 const NOTES_LIMIT = 20_000
 const CHECK_EVERY = 6 * 60 * 60 * 1000
 const FIRST_CHECK = 10_000

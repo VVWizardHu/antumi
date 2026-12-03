@@ -6,7 +6,7 @@
   "description": "Antumi desktop client",
   "repository": {
     "type": "git",
-    "url": "https://github.com/flyhero/antumi.git"
+    "url": "https://github.com/VVWizardHu/antumi.git"
   },
   "main": "./out/main/index.js",
   "scripts": {

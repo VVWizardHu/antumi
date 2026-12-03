@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
+import { PROJECT_GITHUB_REPOSITORY, PROJECT_GITHUB_URL } from '@antumi/protocol'
 import { closeContactAuthor, contactAuthor, useContactAuthor } from './contact-author'
 import { githubIssueUrl, supportError, supportReport } from './support-report'
 
@@ -42,7 +43,7 @@ describe('problem details shared with the author', () => {
     const error = '请求失败 & timeout #1\napi_key=sensitive-value'
     const report = supportReport(error, '0.22.0', 'darwin', 'zh-CN')
     const url = new URL(githubIssueUrl(report, error, 'zh-CN'))
-    expect(url.origin + url.pathname).toBe('https://github.com/flyhero/antumi/issues/new')
+    expect(url.origin + url.pathname).toBe(`${PROJECT_GITHUB_URL}/issues/new`)
     expect(url.searchParams.get('template')).toBe('bug_report.yml')
     expect(url.searchParams.get('title')).toBe('请求失败 & timeout #1')
     expect(url.searchParams.get('environment')).toContain('Antumi: 0.22.0\nOS: darwin')
@@ -69,7 +70,7 @@ describe('problem details shared with the author', () => {
   })
   it('opens the template chooser with environment details and no invented error for permanent entries', () => {
     const url = new URL(githubIssueUrl(supportReport('', null, 'linux', 'en'), '', 'en'))
-    expect(url.pathname).toBe('/flyhero/antumi/issues/new/choose')
+    expect(url.pathname).toBe(`/${PROJECT_GITHUB_REPOSITORY}/issues/new/choose`)
     expect(url.searchParams.has('title')).toBe(false)
     expect(url.searchParams.has('template')).toBe(false)
     expect(url.searchParams.get('environment')).toBe('Antumi: unknown\nOS: linux\nLanguage: en')

@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import type { ProjectStarIdentity } from '@antumi/protocol'
+import { PROJECT_GITHUB_REPOSITORY, type ProjectStarIdentity } from '@antumi/protocol'
 import type { SourceCredential } from './source-provider'
 import { ProjectStar, ghToken } from './project-star'
 import { writeTestNodeCommand } from './test-node-command'
@@ -31,7 +31,7 @@ describe('project GitHub star', () => {
     const status = await h.service.check()
     expect(status).toEqual({ state: 'ready', identity, starred: true })
     expect(h.sources.credentialsFor).not.toHaveBeenCalled()
-    expect(h.calls.map(({ path, method }) => [path, method])).toEqual([['/user', 'GET'], ['/user/starred/flyhero/antumi', 'GET']])
+    expect(h.calls.map(({ path, method }) => [path, method])).toEqual([['/user', 'GET'], [`/user/starred/${PROJECT_GITHUB_REPOSITORY}`, 'GET']])
     expect(JSON.stringify(status)).not.toContain('secret')
     expect(h.calls.every((call) => call.signal && call.redirect === 'error')).toBe(true)
   })
@@ -72,7 +72,7 @@ describe('project GitHub star', () => {
   it('writes only the fixed project after confirming the displayed account', async () => {
     const h = harness()
     expect(await h.service.star(identity)).toEqual({ ok: true })
-    expect(h.calls.map(({ path, method }) => [path, method])).toEqual([['/user', 'GET'], ['/user/starred/flyhero/antumi', 'PUT']])
+    expect(h.calls.map(({ path, method }) => [path, method])).toEqual([['/user', 'GET'], [`/user/starred/${PROJECT_GITHUB_REPOSITORY}`, 'PUT']])
   })
 
   it('never writes if the account changed between detection and the click', async () => {
